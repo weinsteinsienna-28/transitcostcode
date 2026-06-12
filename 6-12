@@ -1,0 +1,35 @@
+<h2>UCSC Transportation Cost Calculator</h2>
+
+<label>Number of quarters at UCSC:</label>
+<input id="quarters" type="number" value="12" />
+
+<br><br>
+
+<label>Years with parking pass:</label>
+<input id="parkingYears" type="number" value="0" />
+
+<br><br>
+
+<button onclick="calculate()">Calculate Total Cost</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate() {
+    const quarters = Number(document.getElementById("quarters").value);
+    const parkingYears = Number(document.getElementById("parkingYears").value);
+
+    const transitFeePerQuarter = 177;
+    const parkingFeePerYear = 380;
+
+    const transitTotal = quarters * transitFeePerQuarter;
+    const parkingTotal = parkingYears * parkingFeePerYear;
+
+    const total = transitTotal + parkingTotal;
+
+    document.getElementById("result").innerText =
+        "Total Transportation Cost: $" + total.toFixed(2) +
+        "\n(Transit: $" + transitTotal.toFixed(2) +
+        ", Parking: $" + parkingTotal.toFixed(2) + ")";
+}
+</script>
